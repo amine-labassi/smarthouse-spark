@@ -9,7 +9,9 @@ module.exports = function (req, res, next) {
                 password = process.env.PASSWORD;
             }
 
-            req.user = jwt.verify(req.headers['authorization'], password);
+            req.user = jwt.verify(req.headers['authorization'], password, {
+                algorithms: ['HS256']
+            });
         } catch (err) {
             return res.status(401).json({
                 error: {
