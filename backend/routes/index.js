@@ -14,7 +14,7 @@ router.post('/login', function (req, res) {
             username: 'admin',
             jwt: jwt.sign({
                 id: 1,
-            }, password, {expiresIn: 60 * 60})
+            }, password, {algorithm: 'HS256', expiresIn: 60 * 60})
         });
     } else {
         res.status(401).json({
